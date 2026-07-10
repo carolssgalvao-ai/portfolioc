@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carolina Siqueira — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0D0D0F;
+      --surface: #16161A;
+      --card: #1E1E24;
+      --border: #2A2A32;
+      --accent: #7B61FF;
+      --accent2: #C8B8FF;
+      --text: #EAEAF0;
+      --muted: #7A7A90;
+      --tag-bg: #21213A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,13,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--accent2);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 2rem 4rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .hero-inner { width: 100%; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 4px 12px;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+    .hero-desc {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block; padding: 12px 28px;
+      border-radius: 4px; font-family: inherit;
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.03em; cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      border: 2px solid var(--accent);
+    }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* SECTIONS */
+    section {
+      max-width: 900px; margin: 0 auto;
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 3rem; line-height: 1.15;
+    }
+
+    /* SOBRE */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text { color: var(--muted); line-height: 1.9; font-size: 1rem; }
+    .about-text p + p { margin-top: 1rem; }
+    .stats { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stat {
+      padding: 1.25rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; color: var(--accent2);
+    }
+    .stat-desc { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); }
+    .skill-card-title {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 1rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--muted);
+      font-size: 0.8rem; font-weight: 500;
+      padding: 4px 12px; border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* PROJETOS */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem; color: var(--border);
+      position: absolute; top: 1rem; right: 1.5rem;
+      line-height: 1;
+    }
+    .project-title {
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 0.75rem; color: var(--text);
+    }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* EXPERIÊNCIA */
+    .exp-item {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 2rem; padding: 2rem 0;
+    }
+    .exp-item + .exp-item { border-top: 1px solid var(--border); }
+    .exp-date { font-size: 0.8rem; color: var(--muted); padding-top: 4px; font-weight: 500; }
+    .exp-role { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .exp-company { color: var(--accent2); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .exp-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* CURSOS */
+    .cursos-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .curso-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .curso-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%; background: var(--accent);
+      flex-shrink: 0;
+    }
+    .curso-inst { color: var(--muted); font-size: 0.8rem; margin-left: auto; }
+
+    /* CONTATO */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3rem;
+      text-align: center;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 680px) {
+      .about-grid, .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Carolina S.</span>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Disponível para estágio</span>
+    <h1>Carolina<br/><em>Siqueira</em></h1>
+    <p class="hero-desc">
+      Estudante de Análise e Desenvolvimento de Sistemas, apaixonada por tecnologia e em busca da primeira oportunidade na área de TI.
+    </p>
+
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-label">Sobre mim</div>
+  <h2 class="section-title">Aprendendo e<br/>construindo todo dia</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Sou estudante de ADS no Centro Universitário Maurício de Nassau, no 2º período de 2025. Tenho me dedicado a aprender lógica de programação, desenvolvimento web e banco de dados.</p>
+      <p>Paralelamente, trabalho no Grupo Fleury com atendimento ao cliente, onde desenvolvi habilidades de comunicação, organização e resolução de problemas que complementam minha formação técnica.</p>
+      <p>Busco uma oportunidade de estágio para aplicar meus conhecimentos, crescer profissionalmente e contribuir em projetos reais.</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">2025</div>
+        <div class="stat-desc">ADS — Maurício de Nassau, 2º período</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">+2 anos</div>
+        <div class="stat-desc">Experiência profissional — Grupo Fleury</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-desc">Cursos complementares concluídos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Habilidades</div>
+  <h2 class="section-title">O que eu sei fazer</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Desenvolvimento</div>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Lógica de Programação</span>
+        <span class="tag">Pacote Office</span>
+        <span class="tag">Inteligência Artificial</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Engenharia de Prompts</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Infraestrutura & Suporte</div>
+      <div class="tags">
+        <span class="tag">Windows</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Redes de Computadores</span>
+        <span class="tag">Suporte Técnico</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Idiomas</div>
+      <div class="tags">
+        <span class="tag">Português (Nativo)</span>
+        <span class="tag">Inglês (Básico)</span>
+        <span class="tag">Espanhol (Básico)</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Comportamentais</div>
+      <div class="tags">
+        <span class="tag">Comunicação</span>
+        <span class="tag">Trabalho em equipe</span>
+        <span class="tag">Organização</span>
+        <span class="tag">Gestão de tempo</span>
+        <span class="tag">Adaptabilidade</span>
+        <span class="tag">Resolução de problemas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-label">Projetos</div>
+  <h2 class="section-title">O que já construí</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Página Web com HTML e CSS</div>
+      <p class="project-desc">Desenvolvimento de uma página web estática utilizando HTML semântico e estilização com CSS, aplicando conceitos de layout e responsividade.</p>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Banco de Dados com MySQL</div>
+      <p class="project-desc">Criação e manipulação de banco de dados simples com MySQL, incluindo operações básicas de CRUD: criação de tabelas, inserção, consulta e atualização de dados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="section-label">Experiência</div>
+  <h2 class="section-title">Minha trajetória</h2>
+
+  <div class="exp-item">
+    <div class="exp-date">Jul 2023 — Atual</div>
+    <div>
+      <div class="exp-role">Atendimento ao Cliente</div>
+      <div class="exp-company">Grupo Fleury</div>
+      <p class="exp-desc">Atendimento e suporte ao cliente, desenvolvendo habilidades de comunicação, organização de demandas e resolução de problemas — competências diretamente aplicáveis ao ambiente de tecnologia.</p>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">Em andamento</div>
+    <div>
+      <div class="exp-role">Análise e Desenvolvimento de Sistemas</div>
+      <div class="exp-company">Centro Universitário Maurício de Nassau</div>
+      <p class="exp-desc">Graduação com foco em programação, banco de dados, desenvolvimento web e fundamentos de sistemas. Atualmente no 2º período de 2025.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section id="cursos">
+  <div class="section-label">Formação complementar</div>
+  <h2 class="section-title">Cursos</h2>
+  <div class="cursos-list">
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>Lógica de Programação</span>
+      <span class="curso-inst">Curso em Vídeo</span>
+    </div>
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>HTML e CSS</span>
+      <span class="curso-inst">Curso em Vídeo</span>
+    </div>
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>Fundamentos da IA Moderna, LLMs, Machine Learning, IA Generativa e Agentes</span>
+      <span class="curso-inst">DIO</span>
+    </div>
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>Engenharia de Prompts</span>
+      <span class="curso-inst">DIO</span>
+    </div>
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>Pacote Office</span>
+      <span class="curso-inst">Fundação Bradesco</span>
+    </div>
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>Atendimento ao Cliente</span>
+      <span class="curso-inst">Fundação Bradesco</span>
+    </div>
+    <div class="curso-item">
+      <div class="curso-dot"></div>
+      <span>Introdução à Administração</span>
+      <span class="curso-inst">Fundação Bradesco</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-label">Contato</div>
+  <h2 class="section-title">Vamos conversar?</h2>
+  <div class="contact-box">
+    <p>Estou disponível para oportunidades de estágio em desenvolvimento de sistemas e áreas relacionadas à tecnologia.</p>
+    <div class="contact-links">
+      <a href="mailto:carolssgalvao@gmail.com" class="btn btn-primary">carolssgalvao@gmail.com</a>
+      <a href="https://www.linkedin.com/in/carolinasiqueira30" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="tel:+5581986580465" class="btn btn-ghost">(81) 98658-0465</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Carolina Siqueira · Feito com dedicação 💜</p>
+</footer>
+
+</body>
+</html>
